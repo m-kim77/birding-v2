@@ -42,6 +42,8 @@ export function formatFeature(address: Record<string, string> | null | undefined
  * 그 공유 캐시는 주소가 칸의 모양 그대로일 때만 쓴다: 더 촘촘한 좌표(새 판 전에 열린 앱의 소수 4자리 등)로 온 답까지 공유하면
  * 남이 같은 주소를 불러 보고 '최근 하루 안에 누군가 이 11m 자리를 찾았다'를 알 수 있다 (점검 2-4). 그런 답은 그 브라우저만 기억한다.
  * 다른 사이트가 시킨 요청(`<img src>` 등)도 빈 이름 — 남의 방문자 수만큼 Nominatim을 부르게 두면 이용 정책(초당 1회)을 넘겨 막힌다.
+ * 단 공유 캐시에 이미 든 칸은 CDN이 이 함수를 부르지 않고 그 이름을 그대로 준다(캐시는 요청이 어디서 왔는지 가리지 않는다, 2026-11-23 배포판에서 확인).
+ * 그때도 Nominatim은 불리지 않고, 응답에 CORS 허용이 없어 다른 사이트의 스크립트는 본문을 읽지 못한다 — 막으려던 것은 그대로 막힌다.
  */
 export async function GET(request: Request): Promise<Response> {
   const empty = Response.json({ place: '' })
