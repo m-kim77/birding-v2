@@ -55,6 +55,15 @@ export const TOOL_DEFINITIONS = [
       required: ['scientific_name'],
     },
   },
+  {
+    name: 'check_scientific_name',
+    description: '새의 학명이 실제로 있는 이름인지 GBIF에서 확인한다. 옛 이름(동의어)이면 현재 학명을, 철자가 틀렸으면 비슷한 이름을 알려 준다. 학명이 확실하지 않거나 오래된 이름일 수 있을 때 쓴다.',
+    parameters: {
+      type: 'object',
+      properties: { scientific_name: { type: 'string', description: '학명 (예: Egretta alba)' } },
+      required: ['scientific_name'],
+    },
+  },
   // `as const`: 도구 이름을 글자 그대로의 타입(ToolName)으로 남긴다 — index.ts가 실행부 빠짐을 타입 검사로 잡는 재료
 ] as const satisfies readonly ToolDefinition[]
 

@@ -1,5 +1,6 @@
 // node --test가 판정 루프를 거쳐 이 파일을 읽는다 (test/identifyLoop.test.ts) — 확장자를 적는다
 import { TOOL_DEFINITIONS, type ToolName } from './definitions.ts'
+import { checkScientificName } from './checkScientificName.ts'
 import { koreanName } from './koreanName.ts'
 import { readWikipedia } from './readWikipedia.ts'
 import { searchWikipedia } from './searchWikipedia.ts'
@@ -16,6 +17,7 @@ const RUNNERS: Record<ToolName, ToolRun> = {
   search_wikipedia: searchWikipedia,
   read_wikipedia: readWikipedia,
   lookup_korean_name: koreanName,
+  check_scientific_name: checkScientificName,
 }
 
 /** 이름으로 도구를 실행한다. 모르는 이름이면 오류를 결과로 돌려준다 (모델이 없는 도구를 지어낼 때가 있다) */

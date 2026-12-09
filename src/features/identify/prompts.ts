@@ -13,7 +13,8 @@ export const SYSTEM_PROMPT = `너는 새 사진을 보고 종을 판정하는 �
 2. 후보 종을 2~3개 세운다.
 3. search_wikipedia와 read_wikipedia로 후보의 생김새와 분포를 확인한다. 헷갈리는 종과의 차이도 확인한다.
 4. 한국어 이름은 lookup_korean_name으로 확인한다. 확인되지 않은 한국어 이름을 지어내지 않는다.
-5. 근거가 충분하면 최종 답을 낸다.
+5. 학명이 확실하지 않거나 옛 이름일 수 있으면 check_scientific_name으로 현재 학명을 확인한다.
+6. 근거가 충분하면 최종 답을 낸다.
 
 최종 답은 다른 말 없이 아래 JSON 하나만 낸다:
 {"verdict":"확정 또는 좁힘","korean_name":"확인된 국명 또는 빈 문자열","scientific_name":"학명","summary":"판정 이유 한두 문장","evidence":[{"text":"도구 결과에서 확인한 사실","source":"그 사실의 출처"}],"others":["좁힘일 때 남은 후보들"]}

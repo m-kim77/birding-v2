@@ -17,6 +17,7 @@ function stepText(e: IdentifyEvent): string | null {
   if (e.name === 'search_wikipedia') return `자료를 찾는 중 — "${what}"`
   if (e.name === 'read_wikipedia') return `자료를 읽는 중 — ${what}`
   if (e.name === 'lookup_korean_name') return `한국어 이름을 확인하는 중 — ${what}`
+  if (e.name === 'check_scientific_name') return `학명을 확인하는 중 — ${what}`
   return `${e.name} 실행 중`
 }
 
